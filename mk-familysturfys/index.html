@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="scoreboard" class="hidden">
+        <div class="attack-icon"><i class="fa-solid fa-gun"></i></div>
+        <div class="main-container">
+            <div class="left-team">
+                <div class="team-logo">
+                    <div class="tiger-logo"></div>
+                    <span class="score" id="attackerScore">5</span>
+                </div>
+            </div>
+            
+            <div class="center-section">
+                <div class="timer" id="timer">06:30</div>
+            </div>
+            
+            <div class="right-team">
+                <div class="team-logo">
+                    <div class="mystical-logo"></div>
+                    <span class="score" id="defenderScore">3</span>
+                </div>
+            </div>
+        </div>
+        <div class="defend-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    </div>
+    
+    <div id="killFeed" class="hidden">
+    </div>
+    
+    <div id="turfUI" class="hidden">
+        <div class="turf-container">
+            <div class="turf-header">
+                <h2>Turf Information</h2>
+                <button class="close-btn" onclick="closeTurfUI()">×</button>
+            </div>
+            <div class="turf-content">
+                <div class="info-section">
+                    <div class="info-item">
+                        <span class="label">Owner:</span>
+                        <span class="value" id="turfOwner">Uncontrolled</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Defends Left:</span>
+                        <span class="value" id="defendsLeft">15</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Family Attacks Left:</span>
+                        <span class="value" id="attacksLeft">10</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Time Until Reset:</span>
+                        <span class="value" id="timeLeft">12:00</span>
+                    </div>
+                </div>
+                
+                <div class="attack-section">
+                    <h3>Attack Setup</h3>
+                    <div class="select-group">
+                        <label>Weapons (Select 2):</label>
+                        <div class="button-group" id="weaponButtons">
+                            <button class="option-btn active" data-value="weapon_revolver">Revolveris</button>
+                            <button class="option-btn active" data-value="weapon_carbinerifle">Carbinas</button>
+                            <button class="option-btn" data-value="weapon_assaultrifle">Assault Rifle</button>
+                            <button class="option-btn" data-value="weapon_pistol">Pistol</button>
+                        </div>
+                    </div>
+                    <div class="select-group">
+                        <label>Team Size:</label>
+                        <div class="button-grid" id="teamSizeButtons">
+                            <button class="option-btn active" data-value="1">1v1</button>
+                            <button class="option-btn" data-value="2">2v2</button>
+                            <button class="option-btn" data-value="3">3v3</button>
+                            <button class="option-btn" data-value="4">4v4</button>
+                            <button class="option-btn" data-value="5">5v5</button>
+                            <button class="option-btn" data-value="6">6v6</button>
+                            <button class="option-btn" data-value="7">7v7</button>
+                            <button class="option-btn" data-value="8">8v8</button>
+                            <button class="option-btn" data-value="9">9v9</button>
+                            <button class="option-btn" data-value="10">10v10</button>
+                            <button class="option-btn" data-value="11">11v11</button>
+                            <button class="option-btn" data-value="12">12v12</button>
+                        </div>
+                    </div>
+                    <button class="attack-btn" id="attackBtn" onclick="startAttack()">Start Attack</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="turfTablet" class="hidden">
+        <div class="tablet-container">
+            <div class="tablet-header">
+                <div class="tablet-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h2>Turf Control System</h2>
+                </div>
+                <button class="tablet-close-btn" onclick="closeTurfTablet()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="tablet-content">
+                <div class="turf-grid" id="turfGrid">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="juiceShop" class="hidden">
+        <div class="shop-container">
+            <div class="shop-header">
+                <h2>Downtown Juice Shop</h2>
+                <button class="close-btn" onclick="closeJuiceShop()">×</button>
+            </div>
+            <div class="shop-content">
+                <div class="shop-item">
+                    <div class="item-info">
+                        <h3>Water</h3>
+                        <p>Fresh drinking water</p>
+                    </div>
+                    <div class="item-price">$250</div>
+                    <button class="buy-btn" onclick="buyItem('water', 250)">Buy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="familyRankings" class="hidden">
+        <div class="rankings-container">
+            <div class="rankings-title">
+                <div class="title-text">
+                    <span class="families">FAMILIES</span>
+                    <span class="ranking">RANKING</span>
+                </div>
+                <div class="refresh-text">Refreshing Daily at 4 AM</div>
+                <button class="close-btn" onclick="closeFamilyRankings()">×</button>
+            </div>
+            <div class="rankings-content">
+                <div class="rankings-table">
+                    <div class="table-header">
+                        <div class="col-rank">RANK</div>
+                        <div class="col-family">FAMILY NAME</div>
+                        <div class="col-owner">OWNER NAME</div>
+                        <div class="col-businesses">BUSINESSES UNDER CONTROL</div>
+                        <div class="col-territory">TERRITORY</div>
+                    </div>
+                    <div class="table-body" id="rankingsTableBody">
+                    </div>
+                </div>
+                <div class="award-section">
+                    <div class="award-text">
+                        <i class="fas fa-gift"></i>
+                        Top 10 families receive unique awards every day
+                    </div>
+                    <button class="award-btn" id="awardBtn" onclick="claimAward()">TAKE THE AWARD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
